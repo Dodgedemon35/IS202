@@ -1,0 +1,126 @@
+/* GLOBAL STYLES */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fdfdfd;
+}
+
+/* HERO BANNER WITH CORRECT PATH */
+.hero {
+    background-image: url("../assets/img/eurofighter-new.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 350px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    text-align: center;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #fff;
+    border-bottom: 1px solid #ccc;
+    padding: 10px 0;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #003366;
+    font-size: 18px;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+/* CONTENT AREA */
+.content {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.content h2 {
+    color: #003366;
+    margin-top: 30px;
+}
+
+.section-image img {
+    width: 100%;
+    max-width: 800px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* Smaller cello image only */
+.cello-image img {
+    max-width: 450px;
+    /* adjust: try 400–500px */
+}
+
+.tableauPlaceholder {
+    width: 100%;
+    min-height: 550px;
+}
+
+.tableau-container object {
+    width: 100% !important;
+}
+
+.tableau-container {
+    max-width: 900px;
+    margin: 30px auto;
+
+}
+
+.section-nav {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.section-nav a {
+    margin: 0 10px;
+    color: #1e40af;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.section-nav a:hover {
+    text-decoration: underline;
+}
+
+.back-to-top {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.back-to-top a {
+    font-weight: bold;
+    text-decoration: none;
+    color: #1e40af;
+}
+
+.back-to-top a:hover {
+    text-decoration: underline;
+}

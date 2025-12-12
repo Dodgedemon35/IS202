@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Air Force Aircraft Game</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #020617, #0f172a);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation */
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .main-nav a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .main-nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Game Card */
+        .game-container {
+            max-width: 520px;
+            margin: 40px auto;
+            background: #020617;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .game-image {
+            width: 100%;
+            border-radius: 12px;
+            margin: 20px 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .answers button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            background: #1e40af;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .answers button:hover {
+            background: #2563eb;
+        }
+
+        #feedback {
+            font-weight: bold;
+            margin-top: 15px;
+            min-height: 24px;
+        }
+
+        .correct {
+            color: #22c55e;
+        }
+
+        .wrong {
+            color: #ef4444;
+        }
+
+        .score {
+            margin-top: 10px;
+            color: #93c5fd;
+        }
+
+        .next-btn {
+            margin-top: 20px;
+            padding: 10px 16px;
+            background: #334155;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .next-btn:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="passions.html">Passions</a>
+
+</nav>
+
+<div class="game-container">
+    <h1>✈️ Aircraft Identification</h1>
+    <p class="subtitle">Can you identify this U.S. Air Force aircraft?</p>
+
+    <img id="aircraftImage" class="game-image" src="" alt="Aircraft">
+
+    <div class="answers" id="answers"></div>
+
+    <p id="feedback"></p>
+    <p class="score">Score: <span id="score">0</span></p>
+
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Aircraft</button>
+</div>
+
+<script>
+    const aircraft = [
+        {
+            name: "F-22 Raptor",
+            image: "assets/img/f22.jpg",
+            options: ["F-22 Raptor", "F-35 Lightning II", "B-2 Spirit"]
+        },
+        {
+            name: "B-2 Spirit",
+            image: "assets/img/b2.jpg",
+            options: ["B-1 Lancer", "B-2 Spirit", "F-117 Nighthawk"]
+        },
+        {
+            name: "F-35 Lightning II",
+            image: "assets/img/f35.jpg",
+            options: ["F-16 Fighting Falcon", "F-35 Lightning II", "F-15 Eagle"]
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const plane = aircraft[current];
+        document.getElementById("aircraftImage").src = plane.image;
+        document.getElementById("feedback").textContent = "";
+        document.getElementById("nextBtn").style.display = "none";
+
+        const answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+
+        plane.options.forEach(option => {
+            const btn = document.createElement("button");
+            btn.textContent = option;
+            btn.onclick = () => checkAnswer(option);
+            answersDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(answer) {
+        const feedback = document.getElementById("feedback");
+        if (answer === aircraft[current].name) {
+            feedback.textContent = "✅ Correct!";
+            feedback.className = "correct";
+            score++;
+            document.getElementById("score").textContent = score;
+        } else {
+            feedback.textContent = "❌ Incorrect — try the next one.";
+            feedback.className = "wrong";
+        }
+        document.getElementById("nextBtn").style.display = "block";
+    }
+
+    function nextQuestion() {
+        current = (current + 1) % aircraft.length;
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
